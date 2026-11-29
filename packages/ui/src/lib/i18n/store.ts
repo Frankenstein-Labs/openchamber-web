@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 
+import { brandMessageOverrides } from '../brand';
 import { captureRuntimeInstance } from '../runtime-switch';
 import { dict as enDict, type I18nKey } from './messages/en';
 import { DEFAULT_LOCALE, detectInitialLocale, type Locale, writeStoredLocale } from './runtime';
@@ -16,7 +17,9 @@ type I18nState = {
   applyProfileLocale: (locale: Locale) => Promise<boolean>;
 };
 
-const dictionaries = new Map<Locale, I18nDictionary>([[DEFAULT_LOCALE, enDict]]);
+const withBrandVoice = (dict: I18nDictionary): I18nDictionary => ({ ...dict, ...brandMessageOverrides });
+
+const dictionaries = new Map<Locale, I18nDictionary>([[DEFAULT_LOCALE, withBrandVoice(enDict)]]);
 
 type DictionaryImporter = (locale: Locale) => Promise<I18nDictionary>;
 
@@ -24,7 +27,7 @@ let dictionaryImporterOverride: DictionaryImporter | undefined;
 
 export function resetI18nDictionaryCacheForTests(): void {
   dictionaries.clear();
-  dictionaries.set(DEFAULT_LOCALE, enDict);
+  dictionaries.set(DEFAULT_LOCALE, withBrandVoice(enDict));
 }
 
 export function setI18nDictionaryImporterForTests(importer?: DictionaryImporter): void {
@@ -72,7 +75,7 @@ async function importDictionary(locale: Locale): Promise<I18nDictionary> {
                         : locale === 'he'
                           ? await import('./messages/he')
                           : { dict: enDict };
-  return mod.dict;
+  return withBrandVoice(mod.dict);
 }
 
 export const useI18nStore = create<I18nState>()((set, get) => {
@@ -132,7 +135,7 @@ export const useI18nStore = create<I18nState>()((set, get) => {
 
   return {
     locale: DEFAULT_LOCALE,
-    dictionary: enDict,
+    dictionary: withBrandVoice(enDict),
     loadingLocale: null,
     setLocale: async (locale) => {
       const isCurrent = captureRuntimeInstance();

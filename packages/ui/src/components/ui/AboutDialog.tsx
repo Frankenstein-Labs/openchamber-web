@@ -4,6 +4,7 @@ import {
   DialogContent,
 } from '@/components/ui/dialog';
 import { AboutLogo } from '@/components/ui/AboutLogo';
+import { BRAND } from '@/lib/brand';
 import { debugUtils } from '@/lib/debug';
 import { cn } from '@/lib/utils';
 import { toast } from '@/components/ui';
@@ -167,7 +168,7 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({
           <AboutLogo />
 
           <div className="space-y-1">
-            <h2 className="text-lg font-semibold">OpenChamber</h2>
+            <h2 className="text-lg font-semibold">{BRAND.name}</h2>
             <div className="space-y-0.5 typography-meta text-muted-foreground">
               {renderVersionRow('aboutDialog.openChamberVersionLabel', version)}
               {renderVersionRow('aboutDialog.openCodeVersionLabel', openCodeVersion)}

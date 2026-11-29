@@ -46,7 +46,7 @@ const hasSessionData = (value: JsonValue | undefined): value is { data?: JsonVal
 const isFiniteNumber = (value: JsonValue | undefined): value is number =>
   typeof value === 'number' && Number.isFinite(value);
 
-const DEFAULT_PWA_APP_NAME = 'OpenChamber';
+const DEFAULT_PWA_APP_NAME = 'Cortex';
 const mapPwaOrientationToManifest = (value: string) => {
   if (value === 'portrait') {
     return 'portrait-primary';
@@ -267,7 +267,7 @@ export const registerPwaManifestRoute = (app: Application, dependencies: PwaMani
     const manifest = {
       name: appName,
       short_name: shortName,
-      description: 'Web interface companion for OpenCode AI coding agent',
+      description: 'Cortex by Frankenstein-Labs — the engineering intelligence that plans, builds, reviews and ships with you.',
       id: '/',
       start_url: '/',
       scope: '/',
