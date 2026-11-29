@@ -2,6 +2,7 @@ import { create } from 'zustand';
 
 import { useEasterEggCopy } from '@/lib/easter-eggs/easterEggCopy';
 import { draftMomentAt, draftTitleLine, type DraftMoment } from '@/lib/easter-eggs/lines';
+import { BRAND } from '@/lib/brand';
 import { useI18n } from '@/lib/i18n';
 import { useSessionUIStore } from '@/sync/session-ui-store';
 
@@ -28,7 +29,7 @@ export function useDraftHeading(projectLabel: string | null): string {
       ? t('chat.emptyState.leadDraftTitleWithProject', { project: projectLabel })
       : t('chat.emptyState.leadDraftTitle');
   }
-  if (!projectLabel) return t('chat.emptyState.draftTitle');
+  if (!projectLabel) return BRAND.heroLine;
   const line = copy ? draftTitleLine(copy, moment, SEED + visit) : null;
   return line
     ? line.replace('{project}', () => projectLabel)

@@ -4,6 +4,7 @@ import { DraftPresetChips } from '../DraftPresetChips';
 import { useInputStore } from '@/sync/input-store';
 import { useSessionUIStore } from '@/sync/session-ui-store';
 import { useProjectsStore } from '@/stores/useProjectsStore';
+import { BRAND } from '@/lib/brand';
 import { cn, formatDirectoryName } from '@/lib/utils';
 import { useDraftHeading } from '../useDraftHeading';
 
@@ -44,9 +45,16 @@ export const DraftWelcome: React.FC<{ exiting?: boolean }> = ({ exiting = false 
             'oc-draft-center flex min-h-0 flex-1 flex-col items-center justify-center px-6 text-center transition-opacity duration-[120ms] ease-out motion-reduce:transition-none',
             exiting && 'pointer-events-none opacity-0',
         )}>
-            <h1 className="text-balance text-3xl font-normal tracking-tight text-foreground">
+            <span className="mb-5 text-[11px] font-semibold uppercase tracking-[0.45em] text-muted-foreground">
+                {BRAND.name}
+            </span>
+            <h1 className="text-balance text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
                 {renderDraftTitle(draftHeading, projectLabel)}
             </h1>
+            <p className="mt-4 max-w-lg text-balance text-sm leading-relaxed text-muted-foreground">
+                The engineering intelligence by <span className="font-medium text-foreground">{BRAND.credit}</span>
+                {' '}— it plans, builds, reviews and ships, while you keep control.
+            </p>
             <DraftPresetChips
                 onSubmit={(starter) => useInputStore.getState().requestPresetSubmit(starter.submitText, starter.ref.type)}
                 className="oc-draft-starters mt-8 max-w-md"
